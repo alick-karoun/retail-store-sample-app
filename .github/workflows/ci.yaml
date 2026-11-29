@@ -1,0 +1,38 @@
+name: build-push
+on:
+  push:
+    branches: [main]
+    paths: ["src/**"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-north-1
+  ROLE_ARN: arn:aws:iam::489109585245:role/github-ecr-push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [ui, catalog, cart, orders, checkout]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+
+      - name: Build and push
+        run: |
+          IMAGE=${{ steps.ecr.outputs.registry }}/retail-store/${{ matrix.service }}:${{ github.sha }}
+          docker build -t $IMAGE src/${{ matrix.service }}
+          docker push $IMAGE
