@@ -19,11 +19,9 @@ resource "aws_iam_role" "ecr_push" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          "token.actions.githubusercontent.com:sub" = "repo:alick-karoun@144825686/retail-store-sample-app@1476493269:ref:refs/heads/main"
         }
-      StringLike = {
-        "token.actions.githubusercontent.com:sub" = "repo:alick-karoun/retail-store-sample-app:*"
       }
-    }
     }]
   })
 }
