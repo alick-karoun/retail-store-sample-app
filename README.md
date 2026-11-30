@@ -45,39 +45,54 @@ terraform output store_url
 
 ## Screenshots
 
-### The store
+## The store
 
 ![Store](FrontPage.jpeg)
 ![Shop](Shop.jpeg)
 ![Checkout](Checkout.jpeg)
-### ECS services (5 running)
+## ECS services (5 running)
 
 ![ECS services](ECS_cluster.jpeg)
 
-### Load balancer
+## Load balancer
 # the teraform push
 ![](LB_terraformapply.jpeg)
 
 ![ALB](ALB.jpeg)
 
-### Target health
+## Target health
 
 ![](TG's.jpeg)
 
-### ECR repositories and image
+## ECR repositories and image
 # the teraform push
 ![](img_on_terraform.jpeg)
 ![ECR repos](ui.jpeg)
 
-### CloudWatch Logs
+## CloudWatch Logs
 ![](CloudWatch.jpeg)
 
 
-### IAM role for CI
+## IAM role for CI
 # the teraform push
 ![..](IAM_push.jpeg)
 
 ![CI role](IAM_role.jpeg)
+
+### the trust relationship:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "ecs-tasks.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
 
 ## Limitations
 
