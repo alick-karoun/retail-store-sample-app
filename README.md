@@ -58,17 +58,16 @@ terraform output store_url
 # the teraform push
 ![](LB_terraformapply.jpeg)
 
-![ALB](docs/screenshots/12-alb.png)
+![ALB](ALB.jpeg)
 
 ### Target health
 
-![Targets](ALB.jpeg)
+![ECR repos](ui.jpeg)
 ![](TG's.jpeg)
 
 ### ECR repositories and image
 # the teraform push
 ![](img_on_terraform.jpeg)
-![ECR repos](ui.jpeg)
 
 ### CI pipeline
 
