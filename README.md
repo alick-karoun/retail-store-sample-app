@@ -62,12 +62,12 @@ terraform output store_url
 
 ### Target health
 
-![ECR repos](ui.jpeg)
 ![](TG's.jpeg)
 
 ### ECR repositories and image
 # the teraform push
 ![](img_on_terraform.jpeg)
+![ECR repos](ui.jpeg)
 
 ### CI pipeline
 
