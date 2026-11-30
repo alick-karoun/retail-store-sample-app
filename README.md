@@ -44,11 +44,12 @@ terraform output store_url
 
 ### The store
 
-![Store](docs/screenshots/10-store.png)
-
+![Store](FrontPage.jpeg)
+![Shop](Shop.jpeg)
+![Checkout](Checkout.jpeg)
 ### ECS services (5 running)
 
-![ECS services](docs/screenshots/11-ecs-services.png)
+![ECS services](ECS_cluster.jpeg)
 
 ### Load balancer
 
@@ -56,15 +57,11 @@ terraform output store_url
 
 ### Target health
 
-![Targets](docs/screenshots/13-target-health.png)
-
-### CloudWatch logs
-
-![Logs](docs/screenshots/15-cloudwatch-logs.png)
+![Targets](ALB.jpeg)
 
 ### ECR repositories and image
 
-![ECR repos](docs/screenshots/04-ecr-repos.png)
+![ECR repos](ui.jpeg)
 
 ![ECR image](docs/screenshots/05-ecr-image.png)
 
