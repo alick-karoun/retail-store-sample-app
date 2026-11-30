@@ -69,10 +69,6 @@ terraform output store_url
 ![](img_on_terraform.jpeg)
 ![ECR repos](ui.jpeg)
 
-### CI pipeline
-
-![Actions](docs/screenshots/06-actions-green.png)
-
 ### IAM role for CI
 
 # the teraform push
