@@ -3,6 +3,9 @@
 ![CI](https://github.com/alick-karoun/retail-store-sample-app/actions/workflows/ci.yaml/badge.svg)
 
 *Demo environment. Torn down after grading to save costs.*
+NOT DOWN YET!!!
+(retail-store-1924581571.eu-north-1.elb.amazonaws.com)
+
 
 Fork of [aws-containers/retail-store-sample-app](https://github.com/aws-containers/retail-store-sample-app), deployed on **AWS ECS Fargate** with Terraform and GitHub Actions.
 
@@ -52,18 +55,20 @@ terraform output store_url
 ![ECS services](ECS_cluster.jpeg)
 
 ### Load balancer
+# the teraform push
+![](LB_terraformapply.jpeg)
 
 ![ALB](docs/screenshots/12-alb.png)
 
 ### Target health
 
 ![Targets](ALB.jpeg)
+![](TG's.jpeg)
 
 ### ECR repositories and image
-
+# the teraform push
+![](img_on_terraform.jpeg)
 ![ECR repos](ui.jpeg)
-
-![ECR image](docs/screenshots/05-ecr-image.png)
 
 ### CI pipeline
 
@@ -71,13 +76,10 @@ terraform output store_url
 
 ### IAM role for CI
 
-![CI role](docs/screenshots/07-ci-role.png)
+# the teraform push
+![..](IAM_push.jpeg)
 
-### Terraform
-
-![Bootstrap apply](docs/screenshots/03-bootstrap-apply.png)
-
-![Apply](docs/screenshots/18-apply-store-url.png)
+![CI role](IAM_role.jpeg)
 
 ## Limitations
 
