@@ -69,8 +69,11 @@ terraform output store_url
 ![](img_on_terraform.jpeg)
 ![ECR repos](ui.jpeg)
 
-### IAM role for CI
+### CloudWatch Logs
+![](CloudWatch.jpeg)
 
+
+### IAM role for CI
 # the teraform push
 ![..](IAM_push.jpeg)
 
