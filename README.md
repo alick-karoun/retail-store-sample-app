@@ -3,8 +3,6 @@
 ![CI](https://github.com/alick-karoun/retail-store-sample-app/actions/workflows/ci.yaml/badge.svg)
 
 *Demo environment. Torn down after grading to save costs.*
-NOT DOWN YET!!!
-(retail-store-1924581571.eu-north-1.elb.amazonaws.com)
 
 
 Fork of [aws-containers/retail-store-sample-app](https://github.com/aws-containers/retail-store-sample-app), deployed on **AWS ECS Fargate** with Terraform and GitHub Actions.
