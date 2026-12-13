@@ -2,6 +2,8 @@ variable "image_tag" {
   type = string
 }
 
+data "aws_caller_identity" "me" {}
+
 data "aws_vpc" "default" {
   default = true
 }
