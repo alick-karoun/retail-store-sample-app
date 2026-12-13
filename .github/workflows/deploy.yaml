@@ -1,0 +1,83 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "apply = bring the environment up, destroy = tear it down"
+        type: choice
+        options: [apply, destroy]
+        default: apply
+      image_tag:
+        description: "Image tag (leave empty to use the latest in ECR)"
+        type: string
+        required: false
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-north-1
+  ROLE_ARN: arn:aws:iam::489109585245:role/github-terraform-deploy
+  TF_IN_AUTOMATION: "true"
+
+concurrency: terraform-dev
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/envs/dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Resolve image tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.image_tag }}
+        run: |
+          TAG="$INPUT_TAG"
+          if [ -z "$TAG" ]; then
+            TAG=$(aws ecr describe-images --repository-name retail-store/ui \
+              --query 'sort_by(imageDetails,&imagePushedAt)[-1].imageTags[0]' --output text)
+          fi
+          if [ -z "$TAG" ] || [ "$TAG" = "None" ]; then
+            echo "No image found in ECR. Run the CI workflow first."; exit 1
+          fi
+          echo "Using image tag: $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Init
+        run: terraform init -input=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        if: inputs.action == 'apply'
+        run: terraform plan -input=false -var "image_tag=${{ steps.tag.outputs.tag }}"
+
+      - name: Apply
+        if: inputs.action == 'apply'
+        run: terraform apply -auto-approve -input=false -var "image_tag=${{ steps.tag.outputs.tag }}"
+
+      - name: Destroy
+        if: inputs.action == 'destroy'
+        run: terraform destroy -auto-approve -input=false -var "image_tag=${{ steps.tag.outputs.tag }}"
+
+      - name: Store URL
+        if: inputs.action == 'apply'
+        run: |
+          echo "### Store URL" >> "$GITHUB_STEP_SUMMARY"
+          terraform output -raw store_url >> "$GITHUB_STEP_SUMMARY"
