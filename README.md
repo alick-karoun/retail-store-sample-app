@@ -1,6 +1,8 @@
 # retail-store-sample-app on AWS
 
 ![CI](https://github.com/alick-karoun/retail-store-sample-app/actions/workflows/ci.yaml/badge.svg)
+![CD](https://github.com/alick-karoun/retail-store-sample-app/actions/workflows/deploy.yaml/badge.svg)
+
 
 *Demo environment. Torn down after grading to save costs.*
 
@@ -52,8 +54,8 @@ terraform output store_url
 
 ![ECS services](ECS_cluster.jpeg)
 
-## Load balancer
-# the teraform push
+# Load balancer
+## the teraform push
 ![](LB_terraformapply.jpeg)
 
 ![ALB](ALB.jpeg)
@@ -70,9 +72,11 @@ terraform output store_url
 ## CloudWatch Logs
 ![](CloudWatch.jpeg)
 
+## SQS
+![](SQS.jpeg)
 
-## IAM role for CI
-# the teraform push
+# IAM role for CI
+## the teraform push
 ![..](IAM_push.jpeg)
 
 ![CI role](IAM_role.jpeg)
